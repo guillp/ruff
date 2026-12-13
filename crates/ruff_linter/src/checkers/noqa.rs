@@ -295,6 +295,12 @@ pub(crate) fn check_noqa(
         );
     }
 
+    if context.is_rule_enabled(Rule::DuplicatedSuppressionComment)
+        && !exemption.enumerates(Rule::DuplicatedSuppressionComment)
+    {
+        ruff::rules::duplicated_suppression_comment(context, locator, comment_ranges);
+    }
+
     ignored_diagnostics.sort_unstable();
     ignored_diagnostics
 }

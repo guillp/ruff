@@ -1236,6 +1236,7 @@ pub fn code_to_rule(linter: Linter, code: &str) -> Option<(RuleStatus, Rule)> {
         (Ruff, "104") => rules::ruff::rules::UnmatchedSuppressionComment,
         (Ruff, "105") => rules::ruff::rules::NoqaComments,
         (Ruff, "106") => rules::ruff::rules::RuleCodesInSuppressionComments,
+        (Ruff, "107") => rules::ruff::rules::DuplicatedSuppressionComment,
 
         (Ruff, "200") => rules::ruff::rules::InvalidPyprojectToml,
         (Ruff, "201") => rules::ruff::rules::RuleCodesInSelectors,

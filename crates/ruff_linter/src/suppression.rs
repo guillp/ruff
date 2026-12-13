@@ -32,7 +32,7 @@ use crate::settings::types::PreviewMode;
 use crate::{Locator, Violation};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, PartialOrd, Ord)]
-enum SuppressionAction {
+pub(crate) enum SuppressionAction {
     /// # ruff: file-ignore[...] file level suppression
     FileIgnore,
     /// # ruff: disable[...] start of a block suppression
@@ -84,6 +84,21 @@ impl SuppressionComment {
     /// Return whether the comment is nested within a wider comment token.
     fn is_nested(&self) -> bool {
         self.token_range != self.range
+    }
+
+    /// The action directive
+    pub(crate) fn action(&self) -> SuppressionAction {
+        self.action
+    }
+
+    /// Ranges containing the lint codes being suppressed
+    pub(crate) fn codes(&self) -> &[TextRange] {
+        &self.codes
+    }
+
+    /// Range containing the reason for the suppression
+    pub(crate) fn reason(&self) -> TextRange {
+        self.reason
     }
 }
 
@@ -1204,7 +1219,7 @@ pub(crate) enum ParseErrorKind {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-struct ParseError {
+pub(crate) struct ParseError {
     kind: ParseErrorKind,
     range: TextRange,
 }
@@ -1223,13 +1238,13 @@ impl fmt::Display for ParseError {
 
 impl Error for ParseError {}
 
-struct SuppressionParser<'src> {
+pub(crate) struct SuppressionParser<'src> {
     cursor: Cursor<'src>,
     range: TextRange,
 }
 
 impl<'src> SuppressionParser<'src> {
-    fn new(source: &'src str, range: TextRange) -> Self {
+    pub(crate) fn new(source: &'src str, range: TextRange) -> Self {
         let cursor = Cursor::new(&source[range]);
         Self { cursor, range }
     }

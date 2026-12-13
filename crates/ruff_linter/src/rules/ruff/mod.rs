@@ -487,6 +487,17 @@ mod tests {
     }
 
     #[test]
+    fn duplicated_suppression_comment() -> Result<()> {
+        let diagnostics = test_path(
+            Path::new("ruff/RUF107.py"),
+            &settings::LinterSettings::for_rule(Rule::DuplicatedSuppressionComment)
+                .with_preview_mode(),
+        )?;
+        assert_diagnostics!(diagnostics);
+        Ok(())
+    }
+
+    #[test]
     fn ruff_per_file_ignores() -> Result<()> {
         let diagnostics = test_path(
             Path::new("ruff/ruff_per_file_ignores.py"),
